@@ -1,0 +1,15 @@
+[Unit]
+Description=IronVault Local Secrets Manager
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/ironvault
+ExecStart=/root/ironvault/venv/bin/python -m ironvault.server
+Restart=on-failure
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
